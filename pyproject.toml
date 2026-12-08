@@ -5,6 +5,7 @@ description = "Сервис рекомендации цены объявлени
 requires-python = ">=3.11"
 dependencies = [
     "pandas",
+    "pyarrow",
     "numpy",
     "scikit-learn",
     "catboost",
