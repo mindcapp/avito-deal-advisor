@@ -14,7 +14,7 @@ dependencies = [
 ]
 
 [dependency-groups]
-dev = ["pytest", "httpx", "ruff", "jupyter"]
+dev = ["pytest", "httpx", "ruff", "jupyter", "matplotlib"]
 
 [build-system]
 requires = ["hatchling"]
