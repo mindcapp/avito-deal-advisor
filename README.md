@@ -36,6 +36,29 @@ make test
 make lint
 ```
 
+## Данные
+
+Для первого этапа используем объявления о подержанных автомобилях из США.
+Данные собрал Остин Риз с Craigslist. Версия CSV зафиксирована по коммиту
+[в репозитории с копией датасета](https://github.com/gabrieldonadel/used-cars-dataset/tree/18512652d41f60c74b597e36500c14b0b7b057d3).
+
+```bash
+mkdir -p data/raw
+curl --fail --location --retry 2 \
+  https://media.githubusercontent.com/media/gabrieldonadel/used-cars-dataset/18512652d41f60c74b597e36500c14b0b7b057d3/dataset.csv \
+  --output data/raw/craigslist-vehicles.csv
+printf '%s  %s\n' \
+  54c60e20aa494a73f7f9170bff1e38b4800472b767cab8f9dab7da5dcc261a5c \
+  data/raw/craigslist-vehicles.csv | shasum -a 256 -c
+```
+
+CSV занимает около 1,45 ГБ. Git игнорирует каталог `data/raw/`.
+Поле `price` содержит цену, указанную продавцом в объявлении, а
+`posting_date` содержит дату публикации, когда она известна. Для модели
+продажи за 7 дней потребуется отдельный источник с подтверждёнными исходами
+объявлений и датами сделок.
+
 ## Статус
 
-Скелет проекта. Датасет, EDA, модели и API — в следующих PR.
+Подключён источник данных для оценки цены объявления. Следующий шаг —
+разведочный анализ данных. Метрики моделей появятся после обучения.
