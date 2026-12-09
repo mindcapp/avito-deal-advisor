@@ -9,6 +9,7 @@ dependencies = [
     "numpy",
     "scikit-learn",
     "catboost",
+    "joblib",
     "fastapi",
     "uvicorn",
     "pydantic",
