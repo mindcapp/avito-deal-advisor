@@ -5,16 +5,18 @@ description = "Сервис рекомендации цены объявлени
 requires-python = ">=3.11"
 dependencies = [
     "pandas",
+    "pyarrow",
     "numpy",
     "scikit-learn",
     "catboost",
+    "joblib",
     "fastapi",
     "uvicorn",
     "pydantic",
 ]
 
 [dependency-groups]
-dev = ["pytest", "httpx", "ruff", "jupyter"]
+dev = ["pytest", "httpx", "ruff", "jupyter", "matplotlib"]
 
 [build-system]
 requires = ["hatchling"]
